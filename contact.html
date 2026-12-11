@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit Showroom — Tripura Carpet House</title>
+<meta name="description" content="Visit our Dharmanagar showroom to see and feel PVC flooring textures. Book a visit or get directions.">
+<link rel="icon" type="image/svg+xml" href="media/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Contact page specific additions */
+.contact{
+  display:grid;grid-template-columns:1.05fr 1fr;
+  gap:clamp(34px,5vw,70px);align-items:start;
+  padding:clamp(48px,7vw,80px) clamp(24px,5vw,72px);
+  border-radius:28px;border:1px solid var(--accent-30);
+  background:
+    radial-gradient(700px 340px at 12% 0%, var(--accent-20), transparent 62%),
+    radial-gradient(600px 340px at 92% 100%, rgba(140,47,47,.26), transparent 62%),
+    linear-gradient(150deg, var(--bg-2), var(--bg));
+  margin:0 clamp(18px,5vw,64px) clamp(60px,8vw,100px);
+}
+.contact h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1;margin-bottom:18px;
+}
+.contact h2 em{font-style:italic;color:var(--accent-lt)}
+.contact p{color:var(--text-dim);font-weight:300;margin-bottom:26px;max-width:44ch}
+
+.directions-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:26px;padding:14px 26px;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent-mid),var(--accent));
+  color:#1a1208;font-weight:600;font-size:14px;
+  box-shadow:0 16px 36px -14px var(--accent);
+  transition:transform .35s var(--ease),box-shadow .35s;
+}
+.directions-btn:hover{transform:translateY(-2px);box-shadow:0 22px 44px -14px var(--accent)}
+
+/* Custom dropdown */
+.select{position:relative}
+.select-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 16px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--text);font-family:inherit;font-size:14px;text-align:left;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.select-trigger:hover{border-color:rgba(217,164,65,.45)}
+.select.open .select-trigger{
+  border-color:rgba(240,205,139,.65);
+  background:var(--surface-2);
+  box-shadow:0 0 0 3px var(--accent-08);
+}
+.select-arrow{color:var(--accent);font-size:11px;line-height:1;transition:transform .3s var(--ease);display:inline-block}
+.select.open .select-arrow{transform:rotate(180deg)}
+.select-menu{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;
+  padding:6px;list-style:none;background:rgba(22,16,11,.98);
+  border:1px solid var(--line-strong);border-radius:12px;
+  box-shadow:0 24px 44px -16px rgba(0,0,0,.9), 0 0 32px -14px var(--accent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  max-height:260px;overflow:auto;opacity:0;transform:translateY(-6px) scale(.985);
+  pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.select.open .select-menu{opacity:1;transform:none;pointer-events:auto}
+.select-menu li{
+  padding:10px 12px;border-radius:8px;font-size:13.5px;color:var(--text-dim);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:background .18s,color .18s;
+}
+.select-menu li:hover{background:var(--accent-10);color:var(--text)}
+.select-menu li.selected{color:var(--accent-lt);background:var(--accent-05)}
+.select-menu li.selected::after{content:'✓';color:var(--accent);font-size:12px;font-weight:700}
+
+.hours-card{
+  margin-top:28px;padding:22px 24px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));
+}
+.hours-card h4{
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;
+  margin-bottom:14px;color:var(--accent-lt);
+}
+.hours-list{display:grid;gap:8px}
+.hours-list div{display:flex;justify-content:space-between;gap:16px;font-size:13.5px;color:rgba(246,236,221,.75)}
+.hours-list span:last-child{color:var(--text-mute)}
+
+.map-note{margin-top:60px;margin-inline:auto;max-width:640px;text-align:center}
+.map-note p{color:var(--text-dim);font-weight:300;margin-top:16px}
+.contact > *{min-width:0}
+@media (max-width:1024px){.contact{grid-template-columns:1fr}}
+@media (max-width:640px){.contact{margin:0 14px 50px;padding:26px 18px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="index.html" class="logo">
+    <img src="media/logo.svg" alt="Tripura Carpet House" class="logo-img" width="36" height="36">
+    <span class="logo-text"><b>Tripura</b><span>Carpet House</span></span>
+  </a>
+  <nav class="links">
+    <a href="collection.html">Collection</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="technology.html">Technology</a>
+    <a href="specs.html">Specs</a>
+    <a href="contact.html" class="active">Visit Us</a>
+  </nav>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325"
+     target="_blank" rel="noopener" class="btn solid header-cta">Get Directions</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="collection.html">Collection</a>
+  <a href="rooms.html">Rooms</a>
+  <a href="technology.html">Technology</a>
+  <a href="specs.html">Specs</a>
+  <a href="contact.html">Visit Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="eyebrow reveal"><i></i> Visit Our Showroom</span>
+  <h1 class="reveal" style="margin-top:20px">See it in person.<br><em>Then decide.</em></h1>
+  <p class="reveal" style="margin-top:20px">
+    We don't ship online — flooring is something you should see and touch first.
+    Visit our Dharmanagar showroom to compare textures side-by-side.
+  </p>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section class="contact reveal" id="contact" style="margin-top:clamp(48px,7vw,80px)">
+
+  <!-- Left: showroom media & info -->
+  <div>
+    <span class="eyebrow"><i></i> Showroom Details</span>
+    <h2 style="margin-top:18px">Come over.<br><em>We'll keep the lights on.</em></h2>
+    <p>Walk in any day between Monday and Saturday, 10 am – 7 pm. No appointment needed, but booking ahead means we'll have your favourite textures ready to look at.</p>
+
+    <!-- Showroom & Map Media Preview -->
+    <div style="display:grid;gap:14px;margin-bottom:26px">
+      <div class="showroom-card">
+        <img src="media/showroom.jpg" alt="Tripura Carpet House Dharmanagar Showroom" loading="lazy">
+      </div>
+      <div class="showroom-card map-card">
+        <iframe
+          title="Tripura Carpet House — Tilthai Road, Dharmanagar Map"
+          src="https://maps.google.com/maps?q=24.369232,92.165325&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+        <a class="map-open-link" href="https://www.google.com/maps/search/?api=1&query=24.369232,92.165325" target="_blank" rel="noopener">Open Live Map ↗</a>
+      </div>
+    </div>
+
+    <div class="contact-direct">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="txt">
+          <b>Showroom Address</b>
+          <span>Tilthai Road, West Batarashi, Padmapur, Dharmanagar, Panisagar, Tripura 799253</span>
+        </span>
+      </a>
+      <a href="tel:+918787670623">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="txt">
+          <b>Call Us</b>
+          <span>+91 87876 70623</span>
+        </span>
+      </a>
+      <a href="https://wa.me/918787670623?text=Hello%20Tripura%20Carpet%20House,%20I%20would%20like%20to%20know%20more%20about%20your%20PVC%20flooring." target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.52 1.37 5.06L2 22l5.17-1.36a9.85 9.85 0 0 0 4.87 1.28h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.06c-1.54 0-3.05-.41-4.37-1.19l-.31-.18-3.26.85.87-3.17-.2-.32a8.04 8.04 0 0 1-1.24-4.34c0-4.44 3.62-8.06 8.07-8.06 2.15 0 4.18.84 5.7 2.36a8.02 8.02 0 0 1 2.37 5.7c0 4.45-3.62 8.07-8.07 8.07zm4.42-6.03c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg></span>
+        <span class="txt">
+          <b>WhatsApp Us</b>
+          <span>Fast chat for samples and price quotes</span>
+        </span>
+      </a>
+      <a href="mailto:hello@tripuracarpet.in">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+        <span class="txt">
+          <b>Email</b>
+          <span>hello@tripuracarpet.in</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325"
+       target="_blank" rel="noopener" class="directions-btn">
+      Get Directions on Google Maps →
+    </a>
+
+    <div class="hours-card">
+      <h4>Opening Hours</h4>
+      <div class="hours-list">
+        <div><span>Monday – Saturday</span><span>10:00 am – 7:00 pm</span></div>
+        <div><span>Sunday</span><span>Closed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: booking form -->
+  <form class="form" id="enquiryForm">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:6px">Schedule a Showroom Visit</h3>
+    <p style="font-size:13px;color:var(--text-mute);margin-bottom:14px">
+      Tell us when you'd like to come — we'll confirm on call and keep samples ready.
+    </p>
+
+    <div class="form-row">
+      <div>
+        <label for="fname">Your Name</label>
+        <input id="fname" name="name" type="text" placeholder="Full name" required>
+      </div>
+      <div>
+        <label for="fphone">Phone</label>
+        <input id="fphone" name="phone" type="tel" placeholder="+91 …" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label for="fdate">Preferred Date</label>
+        <input id="fdate" name="date" type="date">
+      </div>
+      <div>
+        <label>Looking For</label>
+        <div class="select" data-select>
+          <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="select-value">Wood plank flooring</span>
+            <span class="select-arrow">▾</span>
+          </button>
+          <ul class="select-menu" role="listbox" aria-label="Looking for">
+            <li role="option" class="selected" data-value="Wood plank flooring">Wood plank flooring</li>
+            <li role="option" data-value="Stone plank flooring">Stone plank flooring</li>
+            <li role="option" data-value="Terrazzo flooring">Terrazzo flooring</li>
+            <li role="option" data-value="Marble flooring">Marble flooring</li>
+            <li role="option" data-value="Not sure — show me all">Not sure — show me all</li>
+          </ul>
+          <input type="hidden" name="type" value="Wood plank flooring">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label for="fmsg">Message (optional)</label>
+      <textarea id="fmsg" name="message" placeholder="Room size, number of rooms, or specific questions..."></textarea>
+    </div>
+
+    <button type="submit" class="btn solid">Request a Visit →</button>
+    <div class="success" id="formSuccess">Thanks! We'll call you back shortly to confirm your showroom visit.</div>
+  </form>
+
+</section>
+
+<!-- MAP NOTE -->
+<div class="map-note reveal">
+  <span class="eyebrow"><i></i> Find Us</span>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;margin-top:18px">
+    On Tilthai Road, <em style="font-style:italic;color:var(--accent-lt)">Dharmanagar.</em>
+  </h2>
+  <p>Visit us at Tilthai Road, West Batarashi, Padmapur, Dharmanagar, Panisagar, Tripura 799253 — look for the Tripura Carpet House signage. Free parking available on-site.</p>
+  <div style="margin-top:28px">
+    <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325"
+       target="_blank" rel="noopener" class="btn solid">Open in Google Maps →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="margin-top:80px">
+  <div class="foot-grid">
+    <div class="foot-about">
+      <a href="index.html" class="logo">
+        <img src="media/logo.svg" alt="Tripura Carpet House" class="logo-img" width="36" height="36">
+        <span class="logo-text"><b>Tripura</b><span>Carpet House</span></span>
+      </a>
+      <p>Premium multi-layer PVC flooring — waterproof, durable and beautiful. Visit our Dharmanagar showroom to see and feel the real textures.</p>
+      <div class="foot-social">
+        <a href="tel:+918787670623" aria-label="Call Showroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/918787670623" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.52 1.37 5.06L2 22l5.17-1.36a9.85 9.85 0 0 0 4.87 1.28h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.06c-1.54 0-3.05-.41-4.37-1.19l-.31-.18-3.26.85.87-3.17-.2-.32a8.04 8.04 0 0 1-1.24-4.34c0-4.44 3.62-8.06 8.07-8.06 2.15 0 4.18.84 5.7 2.36a8.02 8.02 0 0 1 2.37 5.7c0 4.45-3.62 8.07-8.07 8.07zm4.42-6.03c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg></a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325" target="_blank" rel="noopener" aria-label="Google Maps Directions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="mailto:hello@tripuracarpet.in" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+    </div>
+
+    <div>
+      <h5>Collection</h5>
+      <ul>
+        <li><a href="collection.html">Wood Planks</a></li>
+        <li><a href="collection.html">Stone Planks</a></li>
+        <li><a href="collection.html">Terrazzo</a></li>
+        <li><a href="collection.html">Marble</a></li>
+        <li><a href="collection.html">Geometric</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="specs.html">Specifications</a></li>
+        <li><a href="rooms.html">Applications</a></li>
+        <li><a href="contact.html">Visit Showroom</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Visit Us</h5>
+      <ul>
+        <li>Tilthai Road, West Batarashi, Padmapur<br>Dharmanagar, Panisagar, Tripura 799253</li>
+        <li><a href="tel:+918787670623">+91 87876 70623</a></li>
+        <li><a href="mailto:hello@tripuracarpet.in">hello@tripuracarpet.in</a></li>
+        <li>Mon–Sat · 10am–7pm</li>
+        <li style="margin-top:8px">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=24.369232,92.165325"
+             target="_blank" rel="noopener"
+             style="color:var(--accent-lt);font-weight:500">
+            Get Directions →
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> Tripura Carpet House. All rights reserved.</span>
+    <span>Showroom in Dharmanagar · Made in India</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/918787670623?text=Hello%20Tripura%20Carpet%20House,%20I%20am%20interested%20in%20your%20PVC%20flooring%20collection" class="floating-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.52 1.37 5.06L2 22l5.17-1.36a9.85 9.85 0 0 0 4.87 1.28h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.06c-1.54 0-3.05-.41-4.37-1.19l-.31-.18-3.26.85.87-3.17-.2-.32a8.04 8.04 0 0 1-1.24-4.34c0-4.44 3.62-8.06 8.07-8.06 2.15 0 4.18.84 5.7 2.36a8.02 8.02 0 0 1 2.37 5.7c0 4.45-3.62 8.07-8.07 8.07zm4.42-6.03c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/>
+  </svg>
+  <span>WhatsApp Inquiry</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
